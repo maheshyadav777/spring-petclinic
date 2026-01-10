@@ -1,7 +1,7 @@
 pipeline {
     agent any
     environment {
-        registry = "public.ecr.aws/e3p2l8m1/petclinicnew"
+        registry = "public.ecr.aws/b3x2a5b0/petclinicnew"
     }
    
     stages {
@@ -22,7 +22,7 @@ pipeline {
       steps{
         script {
           sh 'docker build -t petclinicnew .'
-          sh 'docker tag petclinicnew:latest public.ecr.aws/e3p2l8m1/petclinicnew:latest'
+          sh 'docker tag petclinicnew:latest public.ecr.aws/b3x2a5b0/petclinicnew:latest'
         }
       }
     }
@@ -31,8 +31,8 @@ pipeline {
     stage('Pushing to ECR') {
      steps{  
          script {
-                sh 'aws ecr-public get-login-password --region us-east-1 | docker login --username AWS --password-stdin public.ecr.aws/e3p2l8m1'
-                sh 'docker push public.ecr.aws/e3p2l8m1/petclinicnew:latest'
+                sh 'aws ecr-public get-login-password --region us-east-1 | docker login --username AWS --password-stdin public.ecr.aws/b3x2a5b0'
+                sh 'docker push public.ecr.aws/b3x2a5b0/petclinicnew:latest'
          }
         }
       }
@@ -40,7 +40,7 @@ pipeline {
        stage('K8S Deploy') {
         steps{   
             script {
-                withKubeCredentials(kubectlCredentials: [[caCertificate: '', clusterName: 'EKS-1', contextName: '', credentialsId: 'k8-token', namespace: 'webapps', serverUrl: 'https://EEC2E47508B29A8727B434514DBA8E5C.yl4.us-east-1.eks.amazonaws.com']]) {
+                withKubeCredentials(kubectlCredentials: [[caCertificate: '', clusterName: 'EKS-1', contextName: '', credentialsId: 'k8-token', namespace: 'webapps', serverUrl: 'https://03910DA76983FE3503DBDBA8AC0E381E.gr7.us-east-1.eks.amazonaws.com']]) {
                     sh "kubectl apply -f eks-deploy-k8s.yaml"
                     sleep 60
                      sh "kubectl get svc -n webapps"
