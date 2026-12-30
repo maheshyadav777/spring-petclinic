@@ -32,6 +32,7 @@ metadata:
     app: springboot-app
     k8s-app: springboot-app
   name: springboot-app
+  namespace: webapps
 spec:
   ports:
   - name: http
