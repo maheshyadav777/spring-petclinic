@@ -1,3 +1,4 @@
+
 pipeline {
 
     agent any
@@ -30,16 +31,18 @@ pipeline {
 
         stage('Pushing to ECR') {
             steps {
-                sh 'aws ecr-public get-login-password --region us-east-1 |docker login --username AWS --password-stdin public.ecr.aws'
+                sh 'aws ecr-public get-login-password --region us-east-1 | docker login --username AWS --password-stdin public.ecr.aws'
                 sh 'docker push public.ecr.aws/x8k3q0w9/petclinicnew:latest'
             }
         }
 
-      stage('Deploy to EKS') {
-    steps {
-        sh '''
-        aws eks update-kubeconfig --region us-east-1 --name my-eks-cluster
-        kubectl apply -f eks-deploy-k8s.yaml
-        '''
+        stage('Deploy to EKS') {
+            steps {
+                sh '''
+                    aws eks update-kubeconfig --region us-east-1 --name my-eks-cluster
+                    kubectl apply -f eks-deploy-k8s.yaml
+                '''
+            }
+        }
     }
 }
