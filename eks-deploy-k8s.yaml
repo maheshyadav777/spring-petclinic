@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
       - name: my-springboot-app
-        image: public.ecr.aws/b3x2a5b0/petclinicnew:latest
+        image: public.ecr.aws/x8k3q0w9/petclinicnew
         imagePullPolicy: Always
         ports:
         - containerPort: 8080
