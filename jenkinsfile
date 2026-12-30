@@ -3,7 +3,7 @@ pipeline {
     agent any
 
     environment {
-        registry = "public.ecr.aws/l8j8r7f0/petclinicnew"
+        registry = "public.ecr.aws/x8k3q0w9/petclinicnew"
     }
 
     stages {
@@ -24,14 +24,14 @@ pipeline {
         stage('Building image') {
             steps {
                 sh 'docker build -t petclinicnew .'
-                sh 'docker tag petclinicnew:latest public.ecr.aws/l8j8r7f0/petclinicnew'
+                sh 'docker tag petclinicnew:latest public.ecr.aws/x8k3q0w9/petclinicnew:latest'
             }
         }
 
         stage('Pushing to ECR') {
             steps {
-                sh 'aws ecr-public get-login-password --region us-east-1 | docker login --username AWS --password-stdin public.ecr.aws/b3x2a5b0'
-                sh 'docker push public.ecr.aws/l8j8r7f0/petclinicnew'
+                sh 'aws ecr-public get-login-password --region us-east-1 |docker login --username AWS --password-stdin public.ecr.aws'
+                sh 'docker push public.ecr.aws/x8k3q0w9/petclinicnew:latest'
             }
         }
 
