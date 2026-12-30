@@ -35,12 +35,11 @@ pipeline {
             }
         }
 
-        stage('Run Container') {
-            steps {
-                sh 'docker stop petclinic || true'
-                sh 'docker rm petclinic || true'
-                sh 'docker run -d -p 8081:8080 --name petclinic petclinicnew'
-            }
-        }
+      stage('Deploy to EKS') {
+    steps {
+        sh '''
+        aws eks update-kubeconfig --region us-east-1 --name my-eks-cluster
+        kubectl apply -f eks-deploy-k8s.yaml
+        '''
     }
 }
